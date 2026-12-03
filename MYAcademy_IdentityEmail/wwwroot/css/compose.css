@@ -1,0 +1,268 @@
+﻿
+/* =========================================
+   POSTANE - CREATE MESSAGE
+========================================= */
+
+.compose-page {
+    padding: 32px;
+    min-height: calc(100vh - 70px);
+    background: #F7F6F2;
+}
+
+/* PAGE HEADER */
+
+.compose-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.compose-eyebrow {
+    color: #78907D;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.compose-page-header h2 {
+    margin: 8px 0 5px;
+    color: #293C30;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.compose-page-header p {
+    margin: 0;
+    color: #85877F;
+    font-size: 13px;
+}
+
+.compose-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 16px;
+    color: #526B58;
+    background: #FFFFFF;
+    border: 1px solid #E6E4DC;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+    .compose-back-btn:hover {
+        color: #365C43;
+        background: #F0F4EF;
+    }
+
+/* FORM CARD */
+
+.compose-card {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 30px;
+    background: #FFFFFF;
+    border: 1px solid #EAE8E1;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px rgba(39, 54, 43, .035);
+}
+
+.compose-card-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 23px;
+    margin-bottom: 27px;
+    border-bottom: 1px solid #EFEEE9;
+}
+
+.compose-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4D7A5B;
+    background: #EAF1EA;
+    border-radius: 11px;
+    font-size: 21px;
+}
+
+.compose-card-header h4 {
+    margin: 0 0 5px;
+    color: #344239;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.compose-card-header p {
+    margin: 0;
+    color: #92938C;
+    font-size: 12px;
+}
+
+/* FORM GROUPS */
+
+.compose-form-group {
+    margin-bottom: 23px;
+}
+
+    .compose-form-group label {
+        display: block;
+        margin-bottom: 9px;
+        color: #3D4C42;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+        .compose-form-group label i {
+            margin-right: 6px;
+            color: #729079;
+        }
+
+.compose-input,
+.compose-textarea {
+    width: 100%;
+    padding: 13px 15px;
+    color: #354239;
+    background: #FFFFFF;
+    border: 1px solid #E4E5DE;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.compose-input {
+    height: 46px;
+}
+
+.compose-textarea {
+    min-height: 230px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+    .compose-input::placeholder,
+    .compose-textarea::placeholder {
+        color: #B3B5AD;
+    }
+
+    .compose-input:focus,
+    .compose-textarea:focus {
+        border-color: #71947A;
+        box-shadow: 0 0 0 3px rgba(77, 122, 91, .09);
+    }
+
+.compose-field-info {
+    display: block;
+    margin-top: 7px;
+    color: #999B93;
+    font-size: 11px;
+}
+
+/* FOOTER */
+
+.compose-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-top: 22px;
+    margin-top: 10px;
+    border-top: 1px solid #EFEEE9;
+}
+
+.compose-security-info {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #839187;
+    font-size: 11px;
+}
+
+    .compose-security-info i {
+        color: #4D7A5B;
+        font-size: 16px;
+    }
+
+.compose-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.compose-cancel-btn,
+.compose-send-btn {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 18px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.compose-cancel-btn {
+    color: #68736B;
+    background: #F5F5F1;
+    border: 1px solid #E9E9E3;
+}
+
+    .compose-cancel-btn:hover {
+        color: #344239;
+        background: #EBEBE5;
+    }
+
+.compose-send-btn {
+    color: #FFFFFF;
+    background: #4D7A5B;
+    border: 1px solid #4D7A5B;
+}
+
+    .compose-send-btn:hover {
+        color: #FFFFFF;
+        background: #365C43;
+        border-color: #365C43;
+    }
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .compose-page {
+        padding: 20px 14px;
+    }
+
+    .compose-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .compose-card {
+        padding: 20px 16px;
+    }
+
+    .compose-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .compose-actions {
+        width: 100%;
+    }
+
+    .compose-cancel-btn,
+    .compose-send-btn {
+        flex: 1;
+    }
+}

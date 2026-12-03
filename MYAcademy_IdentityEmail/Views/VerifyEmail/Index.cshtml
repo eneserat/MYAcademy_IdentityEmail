@@ -1,0 +1,78 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Postane | E-posta Doğrulama</title>
+
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/verify-email.css" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="verify-container">
+
+        <div class="verify-brand">
+            <div class="brand-logo">
+                <span class="mail-icon">✉</span>
+                <span>postane<span class="logo-dot">.</span></span>
+            </div>
+
+            <div class="brand-message">
+                <h2>İletişimin yeni adresi.</h2>
+                <p>Güvenli iletişim için e-posta adresini doğrula.</p>
+            </div>
+        </div>
+
+        <div class="verify-content">
+            <div class="verify-card">
+
+                <div class="verify-icon">
+                    ✉
+                </div>
+
+                <span class="verify-label">E-POSTA GÜVENLİĞİ</span>
+                <h2>E-postanı Doğrula</h2>
+
+                <p class="verify-description">
+                    E-posta adresine gönderdiğimiz 6 haneli doğrulama
+                    kodunu aşağıdaki alana gir.
+                </p>
+                <div asp-validation-summary="ModelOnly"
+                     class="validation-summary"></div>
+                <form method="post">
+
+                    <label for="code">Doğrulama Kodu</label>
+
+                    <input type="text"
+                           id="code"
+                           name="code"
+                           class="form-control verification-input"
+                           maxlength="6"
+                           inputmode="numeric"
+                           placeholder="000000"
+                           autocomplete="one-time-code" />
+
+                    <button type="submit" class="verify-button">
+                        E-postayı Doğrula
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <a asp-controller="VerifyEmail"
+                   asp-action="ResendCode">
+                    Tekrar Gönder
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

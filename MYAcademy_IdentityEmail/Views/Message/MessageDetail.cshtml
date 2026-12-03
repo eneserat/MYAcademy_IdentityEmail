@@ -1,0 +1,133 @@
+﻿@model MYAcademy_IdentityEmail.Entities.Message
+
+@{
+    ViewData["Title"] = "Mesaj Detayı";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+}
+
+<div class="compose-page">
+
+    <div class="compose-page-header">
+        <div>
+            <span class="compose-eyebrow">POSTANE / MESAJLAR</span>
+            <h2>Mesaj Detayı</h2>
+            <p>Mesajını görüntüle ve detaylarını incele.</p>
+        </div>
+
+        <a asp-controller="Message"
+           asp-action="Inbox"
+           class="compose-back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Gelen Kutusu
+        </a>
+    </div>
+
+    <div class="compose-card">
+
+        <div class="compose-card-header">
+            <div class="compose-icon">
+                <i class="bi bi-envelope-open"></i>
+            </div>
+
+            <div>
+                <h4>Mesaj Bilgileri</h4>
+                <p>Gönderilen mesajın bütün detayları.</p>
+            </div>
+        </div>
+
+        <div class="compose-form-group">
+            <label>
+                <i class="bi bi-card-heading"></i>
+                Mesaj Konusu
+            </label>
+
+            <div class="compose-input">
+                @Model.Subject
+            </div>
+        </div>
+
+        <div class="compose-form-group">
+            <label>
+                <i class="bi bi-person"></i>
+                Gönderen
+            </label>
+
+            <div class="compose-input">
+                @Model.SenderEmail
+            </div>
+        </div>
+
+        <div class="compose-form-group">
+            <label>
+                <i class="bi bi-person-check"></i>
+                Alıcı
+            </label>
+
+            <div class="compose-input">
+                @Model.ReceiverEmail
+            </div>
+        </div>
+
+        <div class="compose-form-group">
+            <label>
+                <i class="bi bi-calendar"></i>
+                Gönderilme Tarihi
+            </label>
+
+            <div class="compose-input">
+                @Model.SendDate.ToString("dd.MM.yyyy HH:mm")
+            </div>
+        </div>
+
+        <div class="compose-form-group">
+            <label>
+                <i class="bi bi-folder"></i>
+                Kategori
+            </label>
+
+            <div class="compose-input">
+                @(Model.Category?.CategoryName ?? "Kategori belirtilmemiş")
+            </div>
+        </div>
+
+        <div class="compose-form-group">
+            <label>
+                <i class="bi bi-chat-left-text"></i>
+                Mesaj İçeriği
+            </label>
+
+            <div class="compose-textarea"
+                 style="min-height:220px; white-space:pre-wrap;">
+                @Model.MessageDetail
+            </div>
+        </div>
+
+        <div class="compose-form-footer">
+
+            <div class="compose-security-info">
+                <i class="bi bi-shield-check"></i>
+                Mesaj bilgileri güvenli şekilde görüntüleniyor.
+            </div>
+
+            <div class="compose-actions">
+
+                <a asp-controller="Message"
+                   asp-action="Inbox"
+                   class="compose-cancel-btn">
+                    Gelen Kutusu
+                </a>
+
+                <a asp-controller="Message"
+                   asp-action="SendBox"
+                   class="compose-send-btn">
+                    <i class="bi bi-send"></i>
+                    Gönderilenler
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

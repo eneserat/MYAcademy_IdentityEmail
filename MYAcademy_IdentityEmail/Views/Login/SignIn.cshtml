@@ -1,0 +1,125 @@
+﻿@model MYAcademy_IdentityEmail.Models.UserLoginViewModel
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Giriş Yap - Postane";
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="~/css/signin.css" rel="stylesheet" asp-append-version="true" />
+</head>
+<body>
+
+    <main class="login-wrapper">
+
+        <section class="login-card">
+
+            <div class="login-brand-panel">
+                <div class="brand-logo">
+                    <span class="brand-icon">P</span>
+                    <span>postane</span>
+                </div>
+
+                <div class="brand-content">
+                    <span class="brand-eyebrow">DİJİTAL İLETİŞİM ALANINIZ</span>
+
+                    <h1>İletişimin<br />yeni adresi.</h1>
+
+                    <p>
+                        Mesajlarınızı yönetin, iletişimde kalın
+                        ve tüm yazışmalarınızı tek bir yerde toplayın.
+                    </p>
+                </div>
+
+                <div class="brand-footer">
+                    <span class="brand-dot"></span>
+                    Güvenli ve kolay iletişim.
+                </div>
+            </div>
+
+            <div class="login-form-panel">
+
+                <div class="form-heading">
+                    <span class="form-eyebrow">HESABINIZA ERİŞİN</span>
+                    <h2>Tekrar hoş geldiniz!</h2>
+                    <p>Devam etmek için hesabınıza giriş yapın.</p>
+                </div>
+
+                <form asp-controller="Login"
+                      asp-action="SignIn"
+                      method="post">
+
+                   
+
+                    <div asp-validation-summary="ModelOnly"
+                         class="validation-summary"></div>
+
+                    <div class="form-group">
+                        <label asp-for="UserName">Kullanıcı Adı</label>
+
+                        <div class="input-icon-wrapper">
+                            <span class="input-icon">👤</span>
+                            <input asp-for="UserName"
+                                   class="form-control custom-input"
+                                   placeholder="Kullanıcı adınızı girin"
+                                   autocomplete="username" />
+                        </div>
+
+                        <span asp-validation-for="UserName" class="field-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Password">Şifre</label>
+
+                        <div class="input-icon-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input asp-for="Password"
+                                   type="password"
+                                   class="form-control custom-input"
+                                   placeholder="Şifrenizi girin"
+                                   autocomplete="current-password" />
+                        </div>
+
+                        <span asp-validation-for="Password" class="field-error"></span>
+                    </div>
+                    <div class="forgot-password-wrapper">
+                        <a asp-controller="ForgetPassword"
+                           asp-action="ForgetPassword"
+                           class="forgot-password-link">
+                            <span class="forgot-icon">↗</span>
+                            Şifremi Unuttum?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Giriş Yap
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+                <div class="register-link">
+                    Henüz hesabınız yok mu?
+                    <a asp-controller="Register"
+                       asp-action="SignUp">Hesap oluşturun</a>
+                </div>
+
+                <div class="form-footer">
+                    © @DateTime.Now.Year Postane. Tüm hakları saklıdır.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,279 @@
+﻿@model MYAcademy_IdentityEmail.ViewModels.CreateMessageViewModel
+
+@{
+    ViewData["Title"] = "CreateMessage";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+}
+
+<div class="compose-page">
+
+    <div class="compose-page-header">
+        <div>
+            <span class="compose-eyebrow">POSTANE / MESAJLAR</span>
+            <h2>Yeni Mesaj Oluştur</h2>
+            <p>Mesajını hazırla ve alıcına güvenle gönder.</p>
+        </div>
+
+        <a asp-controller="Message"
+           asp-action="Inbox"
+           class="compose-back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Gelen Kutusu
+        </a>
+    </div>
+
+    <div class="compose-card">
+
+        <div class="compose-card-header">
+            <div class="compose-icon">
+                <i class="bi bi-envelope-paper"></i>
+            </div>
+
+            <div>
+                <h4>Mesaj Detayları</h4>
+                <p>Alıcı ve mesaj bilgilerini doldur.</p>
+            </div>
+        </div>
+
+        <form asp-controller="Message"
+              asp-action="CreateMessage"
+              method="post"
+              enctype="multipart/form-data"
+              id="createMessageForm">
+           
+            <input type="hidden"
+                   id="DraftId"
+                   name="id"
+                   value="@(ViewBag.DraftId ?? "")" />
+
+            <div id="draftSaveStatus" class="compose-security-info mb-3">
+                <i class="bi bi-cloud"></i>
+                Taslak henüz kaydedilmedi.
+            </div>
+
+            <div class="compose-form-group">
+                <label for="ReceiverEmail">
+                    <i class="bi bi-person"></i>
+                    Alıcı E-posta Adresi
+                </label>
+
+                <input type="email"
+                       id="ReceiverEmail"
+                       name="ReceiverEmail"
+                       class="compose-input"
+                       value="@Model?.ReceiverEmail"
+                       placeholder="ornek@mail.com" />
+
+                <span asp-validation-for="ReceiverEmail"
+                      class="text-danger"></span>
+
+                <span class="compose-field-info">
+                    Mesajı göndermek istediğin kişinin e-posta adresini gir.
+                </span>
+            </div>
+
+            <div class="compose-form-group">
+                <label for="Subject">
+                    <i class="bi bi-card-heading"></i>
+                    Mesaj Konusu
+                </label>
+
+                <input type="text"
+                       id="Subject"
+                       name="Subject"
+                       class="compose-input"
+                       value="@Model?.Subject"
+                       placeholder="Mesajının konusunu yaz..."
+                       maxlength="150" />
+            </div>
+
+            <div class="compose-form-group">
+                <label for="CategoryId">
+                    <i class="bi bi-folder"></i>
+                    Mesaj Kategorisi
+                </label>
+
+                <select id="CategoryId"
+                        name="CategoryId"
+                        class="compose-input">
+
+                    <option value="">Kategori seçiniz</option>
+
+                    @foreach (var item in ViewBag.v1)
+                    {
+                        <option value="@item.CategoryId"
+                                selected="@(Model?.CategoryId == item.CategoryId)">
+                            @item.CategoryName
+                        </option>
+                    }
+
+                </select>
+            </div>
+
+            <div class="compose-form-group">
+                <label for="MessageDetail">
+                    <i class="bi bi-chat-left-text"></i>
+                    Mesaj İçeriği
+                </label>
+
+                <textarea id="MessageDetail"
+                          name="MessageDetail"
+                          class="compose-textarea"
+                          rows="10"
+                          placeholder="Mesajını buraya yaz...">@Model?.MessageDetail</textarea>
+            </div>
+            <div class="compose-form-group">
+                <label for="Attachments">
+                    <i class="bi bi-paperclip"></i>
+                    Dosya Ekle
+                </label>
+
+                <input type="file"
+                       id="Attachments"
+                       name="Attachments"
+                       class="compose-input"
+                       multiple
+                       accept=".pdf,.jpg,.jpeg,.png" />
+
+                <span class="compose-field-info">
+                    PDF veya görsel dosyaları ekleyebilirsin.
+                    Birden fazla dosya seçebilirsin.
+                </span>
+            </div>
+            <div class="compose-form-footer">
+
+                <div class="compose-security-info">
+                    <i class="bi bi-shield-check"></i>
+                    Mesajın Postane üzerinden iletilecek.
+                </div>
+
+                <div class="compose-actions">
+
+                    <a asp-controller="Message"
+                       asp-action="Inbox"
+                       class="compose-cancel-btn">
+                        Vazgeç
+                    </a>
+
+                    <button type="submit" class="compose-send-btn">
+                        <i class="bi bi-send"></i>
+                        Mesajı Gönder
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const receiverInput = document.getElementById("ReceiverEmail");
+        const subjectInput = document.getElementById("Subject");
+        const categoryInput = document.getElementById("CategoryId");
+        const messageInput = document.getElementById("MessageDetail");
+        const draftIdInput = document.getElementById("DraftId");
+        const statusArea = document.getElementById("draftSaveStatus");
+
+        let saveTimer;
+
+        // Kullanıcı yazmayı bıraktığında 1 saniye bekle.
+        function scheduleDraftSave() {
+            clearTimeout(saveTimer);
+
+            statusArea.innerHTML =
+                '<i class="bi bi-cloud"></i> Kaydediliyor...';
+
+            saveTimer = setTimeout(saveDraft, 1000);
+        }
+
+        // Taslağı veritabanına kaydet.
+        async function saveDraft() {
+
+            const receiverEmail = receiverInput.value.trim();
+            const subject = subjectInput.value.trim();
+            const messageDetail = messageInput.value.trim();
+            const categoryId = categoryInput.value;
+            const draftId = draftIdInput.value;
+
+            // Yeni taslak tamamen boşsa veritabanına kayıt oluşturma.
+            if (!draftId &&
+                !receiverEmail &&
+                !subject &&
+                !messageDetail &&
+                !categoryId) {
+
+                statusArea.innerHTML =
+                    '<i class="bi bi-cloud"></i> Taslak henüz kaydedilmedi.';
+
+                return;
+            }
+
+            const formData = new URLSearchParams();
+
+            formData.append("id", draftId);
+            formData.append("receiverEmail", receiverEmail);
+            formData.append("subject", subject);
+            formData.append("messageDetail", messageDetail);
+            formData.append("categoryId", categoryId);
+
+            try {
+
+                const response = await fetch(
+                    '@Url.Action("SaveDraft", "Draft")',
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/x-www-form-urlencoded"
+                        },
+                        body: formData
+                    }
+                );
+
+                if (!response.ok) {
+                    throw new Error("Taslak kaydedilemedi.");
+                }
+
+                const result = await response.json();
+
+                if (result.success) {
+
+                    // İlk kayıt sonrasında taslak ID değerini sakla.
+                    draftIdInput.value = result.draftId;
+
+                    statusArea.innerHTML =
+                        '<i class="bi bi-cloud-check"></i> Taslak kaydedildi.';
+
+                } else {
+
+                    statusArea.innerHTML =
+                        '<i class="bi bi-exclamation-circle"></i> Kaydetme başarısız.';
+
+                }
+
+            } catch (error) {
+
+                console.error("Taslak kaydetme hatası:", error);
+
+                statusArea.innerHTML =
+                    '<i class="bi bi-exclamation-circle"></i> Taslak kaydedilemedi.';
+
+            }
+        }
+
+        // Metin alanlarında değişiklik olduğunda otomatik kaydet.
+        receiverInput.addEventListener("input", scheduleDraftSave);
+        subjectInput.addEventListener("input", scheduleDraftSave);
+        messageInput.addEventListener("input", scheduleDraftSave);
+
+        // Kategori değiştiğinde de kaydet.
+        categoryInput.addEventListener("change", scheduleDraftSave);
+
+    });
+</script>
+

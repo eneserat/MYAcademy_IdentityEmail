@@ -1,0 +1,30 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+
+@await Component.InvokeAsync("_MessageLayoutStyleComponentPartial")
+
+<body>
+
+    <!-- SIDEBAR -->
+    @await Component.InvokeAsync("_MessageLayoutSidebarComponentPartial")
+
+    <!-- ANA İÇERİK ALANI -->
+    <div class="app-main">
+
+        <!-- NAVBAR -->
+        @await Component.InvokeAsync("_MessageLayoutNavbarComponentPartial")
+
+        <!-- SAYFA İÇERİĞİ -->
+        @RenderBody()
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    @await Component.InvokeAsync("_MessageLayoutScriptsComponentPartial")
+
+</body>
+</html>

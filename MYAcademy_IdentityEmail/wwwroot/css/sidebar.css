@@ -1,0 +1,311 @@
+﻿
+/* =====================================================
+   POSTANE SIDEBAR
+   ===================================================== */
+
+:root {
+    --sidebar-width: 250px;
+    --sidebar-bg: #EDE9E1;
+    --sidebar-text: #344239;
+    --sidebar-muted: #89877F;
+    --sidebar-green: #4D7A5B;
+    --sidebar-green-dark: #365C43;
+    --sidebar-active: #DCE8DD;
+    --sidebar-border: #DDD8CE;
+}
+
+/* GENEL SIDEBAR */
+
+.app-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--sidebar-bg);
+    border-right: 1px solid var(--sidebar-border);
+    z-index: 1050;
+    transition: transform .3s ease, width .3s ease;
+    overflow: hidden;
+    font-family: inherit;
+}
+
+/* LOGO ALANI */
+
+.sidebar-brand {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--sidebar-border);
+    flex-shrink: 0;
+}
+
+.sidebar-brand-name {
+    display: flex;
+    flex-direction: column;
+    color: #26392D;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -.5px;
+}
+
+.sidebar-brand-tagline {
+    margin-top: 2px;
+    color: var(--sidebar-muted);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .2px;
+}
+
+/* YENİ MESAJ BUTONU */
+
+.sidebar-compose {
+    padding: 20px 18px 12px;
+    flex-shrink: 0;
+}
+
+.btn-compose {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--sidebar-green);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 3px 8px rgba(54, 92, 67, .13);
+    transition: background .2s ease, transform .2s ease;
+}
+
+    .btn-compose:hover {
+        background: var(--sidebar-green-dark);
+        color: #fff;
+        transform: translateY(-1px);
+    }
+
+    .btn-compose i {
+        font-size: 17px;
+    }
+
+/* MENÜ ALANI */
+
+.sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 8px 12px 18px;
+}
+
+    .sidebar-nav::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .sidebar-nav::-webkit-scrollbar-thumb {
+        background: #C8C8BC;
+        border-radius: 10px;
+    }
+
+.sidebar-heading {
+    padding: 17px 11px 8px;
+    color: var(--sidebar-muted);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+    /* MENÜ BAĞLANTILARI */
+
+    .sidebar-menu li {
+        margin-bottom: 3px;
+    }
+
+.sidebar-link {
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background .2s ease, color .2s ease;
+}
+
+    .sidebar-link > i {
+        width: 19px;
+        flex-shrink: 0;
+        color: #718577;
+        font-size: 16px;
+        text-align: center;
+    }
+
+    .sidebar-link:hover {
+        background: rgba(77, 122, 91, .09);
+        color: var(--sidebar-green-dark);
+    }
+
+        .sidebar-link:hover > i {
+            color: var(--sidebar-green);
+        }
+
+    /* AKTİF MENÜ */
+
+    .sidebar-link.active {
+        background: var(--sidebar-active);
+        color: var(--sidebar-green-dark);
+        font-weight: 700;
+    }
+
+        .sidebar-link.active > i {
+            color: var(--sidebar-green);
+        }
+
+/* SAYAÇLAR */
+
+.sidebar-count {
+    min-width: 21px;
+    height: 21px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    padding: 0 6px;
+    background: #E1E5DE;
+    color: #536D59;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* ETİKETLER */
+
+.tag-work {
+    color: #609778 !important;
+}
+
+.tag-personal {
+    color: #D99458 !important;
+}
+
+.tag-important {
+    color: #CF6C60 !important;
+}
+
+/* DEPOLAMA */
+
+.sidebar-storage {
+    padding: 16px 19px 19px;
+    border-top: 1px solid var(--sidebar-border);
+    background: rgba(255, 255, 255, .18);
+    flex-shrink: 0;
+}
+
+.storage-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #46564B;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.storage-bar {
+    width: 100%;
+    height: 6px;
+    margin: 11px 0 8px;
+    overflow: hidden;
+    background: #D8D8CC;
+    border-radius: 10px;
+}
+
+    .storage-bar span {
+        height: 100%;
+        display: block;
+        background: var(--sidebar-green);
+        border-radius: 10px;
+        transition: width .3s ease;
+    }
+
+.storage-text {
+    color: var(--sidebar-muted);
+    font-size: 10px;
+}
+
+/* ANA İÇERİK ALANI */
+
+.app-main {
+    min-height: 100vh;
+    margin-left: var(--sidebar-width);
+    transition: margin-left .3s ease;
+}
+
+/* MOBİL ARKA PLAN */
+
+.sidebar-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1040;
+    background: rgba(25, 35, 29, .45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+/* MASAÜSTÜ DARALTMA */
+
+body.sidebar-collapsed .app-sidebar {
+    transform: translateX(-100%);
+}
+
+body.sidebar-collapsed .app-main {
+    margin-left: 0;
+}
+
+/* MOBİL */
+
+@media (max-width: 991.98px) {
+
+    .app-sidebar {
+        transform: translateX(-100%);
+        width: 270px;
+    }
+
+    .app-main {
+        margin-left: 0;
+    }
+
+    body.sidebar-open .app-sidebar {
+        transform: translateX(0);
+    }
+
+    body.sidebar-open .sidebar-backdrop {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* KÜÇÜK EKRANLAR */
+
+@media (max-width: 380px) {
+
+    .app-sidebar {
+        width: min(270px, 85vw);
+    }
+}

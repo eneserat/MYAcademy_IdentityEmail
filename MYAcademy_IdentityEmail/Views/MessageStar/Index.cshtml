@@ -1,0 +1,113 @@
+﻿@model List<MYAcademy_IdentityEmail.ViewModels.MessageStarViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+
+    var totalCount = Model?.Count ?? 0;
+}
+
+<div class="compose-page">
+
+    <div class="compose-page-header">
+        <div>
+            <span class="compose-eyebrow">POSTANE / MESAJLAR</span>
+
+            <h2>
+                <i class="bi bi-star-fill text-warning"></i>
+                Yıldızlı Mesajlar
+            </h2>
+
+            <p>Önemli olarak işaretlediğin mesajları burada görüntüleyebilirsin.</p>
+        </div>
+
+        <a asp-controller="Message"
+           asp-action="Inbox"
+           class="compose-back-btn">
+            <i class="bi bi-arrow-left"></i>
+            Gelen Kutusu
+        </a>
+    </div>
+
+    <div class="compose-card">
+
+        <div class="compose-card-header">
+            <div class="compose-icon">
+                <i class="bi bi-star-fill"></i>
+            </div>
+
+            <div>
+                <h4>Yıldızladığım Mesajlar</h4>
+                <p>Önemli mesajların tek bir yerde.</p>
+            </div>
+
+            <span class="inbox-stat ms-auto">
+                @totalCount mesaj
+            </span>
+        </div>
+
+        <ul class="mail-list">
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var mail in Model)
+                {
+                    <li class="mail-item" data-id="@mail.MessageId">
+
+                        <span class="mail-avatar avatar-sand">
+                            <i class="bi bi-person"></i>
+                        </span>
+
+                        <span class="mail-sender">
+                            @mail.SenderName @mail.SenderSurname
+                        </span>
+
+                        <a asp-controller="Message"
+                           asp-action="MessageDetail"
+                           asp-route-id="@mail.MessageId"
+                           class="mail-body">
+
+                            <span class="mail-subject">
+                                @mail.Subject
+                            </span>
+
+                            <span class="mail-preview">
+                                @mail.MessageDetail
+                            </span>
+
+                        </a>
+
+                        <span class="mail-meta">
+
+                            @if (!string.IsNullOrEmpty(mail.CategoryName))
+                            {
+                                <span class="mail-label">
+                                    @mail.CategoryName
+                                </span>
+                            }
+
+                            <time class="mail-date">
+                                @mail.StarDate.ToString("dd MMM yyyy")
+                            </time>
+
+                        </span>
+
+                    </li>
+                }
+            }
+            else
+            {
+                <li class="mail-item">
+                    <div class="mail-empty">
+                        <i class="bi bi-star"></i>
+                        <strong>Henüz yıldızlı mesajın yok.</strong>
+                        <p>Önemli mesajlarını yıldızlayarak burada görüntüleyebilirsin.</p>
+                    </div>
+                </li>
+            }
+
+        </ul>
+
+    </div>
+
+</div>

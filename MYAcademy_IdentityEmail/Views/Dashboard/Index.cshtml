@@ -1,0 +1,246 @@
+﻿@model MYAcademy_IdentityEmail.ViewModels.DashoardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+}
+
+<link rel="stylesheet" href="~/css/dashboard.css" />
+
+<div class="dashboard-container">
+
+    <!-- Başlık alanı -->
+    <div class="dashboard-header">
+        <div>
+            <span class="dashboard-subtitle">POSTANE YÖNETİM PANELİ</span>
+            <h2>Dashboard</h2>
+            <p>Mesaj trafiğine ve hesap özetine genel bakış.</p>
+        </div>
+
+        <a asp-controller="Message" asp-action="Inbox" class="dashboard-action">
+            <i class="bi bi-inbox"></i>
+            Gelen Kutusuna Git
+        </a>
+    </div>
+
+    <!-- İstatistik kartları -->
+    <div class="dashboard-stats">
+
+        <div class="stat-card">
+            <div class="stat-icon total-icon">
+                <i class="bi bi-envelope"></i>
+            </div>
+            <div>
+                <span>Toplam Mesaj</span>
+                <h3>@Model.TotalMessages</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon inbox-icon">
+                <i class="bi bi-inbox"></i>
+            </div>
+            <div>
+                <span>Gelen Mesajlar</span>
+                <h3>@Model.InboxMessages</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon sent-icon">
+                <i class="bi bi-send"></i>
+            </div>
+            <div>
+                <span>Gönderilen Mesajlar</span>
+                <h3>@Model.SentMessages</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon unread-icon">
+                <i class="bi bi-envelope-exclamation"></i>
+            </div>
+            <div>
+                <span>Okunmamış Mesajlar</span>
+                <h3>@Model.UnreadMessages</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon draft-icon">
+                <i class="bi bi-file-earmark-text"></i>
+            </div>
+            <div>
+                <span>Taslaklar</span>
+                <h3>@Model.DraftCount</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon archive-icon">
+                <i class="bi bi-archive"></i>
+            </div>
+            <div>
+                <span>Arşivlenen Mesajlar</span>
+                <h3>@Model.ArchiveCount</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon trash-icon">
+                <i class="bi bi-trash"></i>
+            </div>
+            <div>
+                <span>Çöp Kutusu</span>
+                <h3>@Model.TrashCount</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Grafikler -->
+    <div class="dashboard-charts">
+
+        <!-- Haftalık mesaj trafiği -->
+        <div class="chart-card">
+            <div class="chart-heading">
+                <div>
+                    <h4>Haftalık Mesaj Trafiği</h4>
+                    <p>Son 7 gündeki gelen ve gönderilen mesajlar</p>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <canvas id="messageChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Mesaj durumu -->
+        <div class="chart-card">
+            <div class="chart-heading">
+                <div>
+                    <h4>Mesaj Durumu</h4>
+                    <p>Gelen mesajların okunma durumu</p>
+                </div>
+            </div>
+
+            <div class="chart-wrapper doughnut-wrapper">
+                <canvas id="messageStatusChart"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+    // Controller'dan gelen haftalık veriler
+    const weeklyLabels = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WeeklyLabels));
+
+    const weeklyInboxCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WeeklyInboxCounts));
+
+    const weeklySentCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WeeklySentCounts));
+
+
+    // Gelen ve gönderilen mesajların haftalık grafiği
+    new Chart(document.getElementById('messageChart'), {
+        type: 'line',
+
+        data: {
+            labels: weeklyLabels,
+
+            datasets: [
+                {
+                    label: 'Gelen Mesajlar',
+                    data: weeklyInboxCounts,
+                    borderColor: '#6FAD88',
+                    backgroundColor: 'rgba(111, 173, 136, 0.12)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#6FAD88'
+                },
+                {
+                    label: 'Gönderilen Mesajlar',
+                    data: weeklySentCounts,
+                    borderColor: '#91A9C5',
+                    backgroundColor: 'rgba(145, 169, 197, 0.12)',
+                    fill: true,
+                    tension: 0.4,
+                    borderWidth: 3,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#91A9C5'
+                }
+            ]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+
+            interaction: {
+                intersect: false,
+                mode: 'index'
+            },
+
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+
+
+    // Okunmuş ve okunmamış mesaj grafiği
+    const inboxCount = @Model.InboxMessages;
+    const unreadCount = @Model.UnreadMessages;
+
+    const readCount = Math.max(0, inboxCount - unreadCount);
+
+    new Chart(document.getElementById('messageStatusChart'), {
+        type: 'doughnut',
+
+        data: {
+            labels: ['Okunmuş', 'Okunmamış'],
+
+            datasets: [{
+                data: [readCount, unreadCount],
+
+                backgroundColor: [
+                    '#91BFA5',
+                    '#E8BFAE'
+                ],
+
+                borderWidth: 0,
+                hoverOffset: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '70%',
+
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+</script>

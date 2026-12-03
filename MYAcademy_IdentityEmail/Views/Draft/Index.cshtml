@@ -1,0 +1,220 @@
+﻿@using System.Globalization
+@model List<MYAcademy_IdentityEmail.Entities.MessageDraft>
+
+@{
+    ViewData["Title"] = "Taslaklar";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+
+    var tr = new CultureInfo("tr-TR");
+    var totalCount = Model?.Count ?? 0;
+}
+
+@functions {
+    private static readonly CultureInfo Tr = new CultureInfo("tr-TR");
+
+    public string FormatDate(DateTime date)
+    {
+        var today = DateTime.Today;
+
+        if (date.Date == today)
+            return date.ToString("HH:mm", Tr);
+
+        if (date.Date == today.AddDays(-1))
+            return "Dün";
+
+        if (date.Year == today.Year)
+            return date.ToString("d MMM", Tr);
+
+        return date.ToString("d MMM yyyy", Tr);
+    }
+
+    public string Preview(string? text, int max = 160)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return "Henüz mesaj içeriği yazılmamış.";
+
+        var clean = System.Text.RegularExpressions.Regex
+            .Replace(text, "<.*?>", " ")
+            .Trim();
+
+        return clean.Length <= max
+            ? clean
+            : clean.Substring(0, max).TrimEnd() + "…";
+    }
+}
+
+<main class="inbox-container">
+
+    <div class="inbox-header">
+        <div>
+            <h1 class="inbox-title">
+                Taslaklar
+                <span class="inbox-stat">
+                    <span id="draftTotalCount">@totalCount</span> taslak
+                </span>
+            </h1>
+
+            <p class="inbox-subtitle">
+                Henüz göndermediğin mesajlarına buradan devam edebilirsin.
+            </p>
+        </div>
+
+        <a asp-controller="Message"
+           asp-action="CreateMessage"
+           class="compose-send-btn">
+            <i class="bi bi-plus-lg"></i>
+            Yeni Mesaj
+        </a>
+    </div>
+
+    <div class="inbox-filter-bar">
+
+        <div class="inbox-filters">
+            <span class="inbox-filter active">
+                <i class="bi bi-file-earmark-text me-1"></i>
+                Tüm Taslaklar
+                <span class="filter-count">@totalCount</span>
+            </span>
+        </div>
+
+        <div class="inbox-search">
+            <i class="bi bi-search"></i>
+
+            <input type="search"
+                   id="draftSearch"
+                   placeholder="Alıcı, konu veya içerikte ara"
+                   aria-label="Taslaklarda ara">
+        </div>
+
+    </div>
+
+    <section class="inbox-panel">
+
+        <div class="inbox-toolbar">
+
+            <span class="toolbar-divider"></span>
+
+            <span class="selection-info">
+                <i class="bi bi-cloud-check me-1"></i>
+                Kaydedilmiş taslaklar
+            </span>
+
+            <div class="toolbar-pagination">
+                <span>@totalCount taslak</span>
+            </div>
+
+        </div>
+
+        <ul class="mail-list" id="draftList">
+
+            @if (Model != null && Model.Any())
+            {
+                foreach (var draft in Model)
+                {
+                    <li class="mail-item draft-item">
+
+                        <span class="mail-avatar avatar-mist">
+                            <i class="bi bi-file-earmark-text"></i>
+                        </span>
+
+                        <span class="mail-sender"
+                              title="@draft.ReceiverEmail">
+                            @(string.IsNullOrWhiteSpace(draft.ReceiverEmail)
+                                                ? "Alıcı belirtilmedi"
+                                                : draft.ReceiverEmail)
+                                                                  </span>
+
+                        <a asp-controller="Draft"
+                           asp-action="EditDraft"
+                           asp-route-id="@draft.Id"
+                           class="mail-body">
+
+                            <span class="mail-subject">
+                                @(string.IsNullOrWhiteSpace(draft.Subject)
+                                                        ? "(Konu yok)"
+                                                        : draft.Subject)
+                    </span>
+
+                            <span class="mail-preview">
+                                @Preview(draft.MessageDetail)
+                            </span>
+
+                        </a>
+
+                        <span class="mail-meta">
+
+                            <span class="mail-label label-personal">
+                                Taslak
+                            </span>
+
+                            <time class="mail-date"
+                                  title="Son kaydedilme: @draft.UpdatedDate.ToString("dd MMMM yyyy HH:mm", tr)">
+                                @FormatDate(draft.UpdatedDate)
+                            </time>
+
+                        </span>
+
+                    </li>
+                        }
+            }
+
+        </ul>
+
+        <div class="mail-empty" id="draftEmpty" @(totalCount == 0 ? "" : "hidden")>
+
+            <i class="bi bi-file-earmark-text"></i>
+
+            <strong>Henüz taslağın yok</strong>
+
+            <span>
+                Yazmaya başladığın ancak göndermediğin mesajlar burada görünecek.
+            </span>
+
+            <a asp-controller="Message"
+               asp-action="CreateMessage"
+               class="compose-send-btn mt-3">
+                <i class="bi bi-pencil-square"></i>
+                Yeni Mesaj Oluştur
+            </a>
+
+        </div>
+
+        <div class="inbox-footer">
+            <span>
+                <span id="draftFooterTotal">@totalCount</span> taslak bulunuyor.
+            </span>
+
+            <span class="d-none d-sm-inline">
+                Taslaklar yalnızca hesabında saklanır.
+            </span>
+        </div>
+
+    </section>
+
+</main>
+
+<script>
+    const draftSearch = document.getElementById('draftSearch');
+    const draftItems = document.querySelectorAll('.draft-item');
+    const draftEmpty = document.getElementById('draftEmpty');
+
+    draftSearch.addEventListener('input', function () {
+        const term = this.value.trim().toLocaleLowerCase('tr');
+
+        let visibleCount = 0;
+
+        draftItems.forEach(function (item) {
+            const matches = item.textContent
+                .toLocaleLowerCase('tr')
+                .includes(term);
+
+            item.hidden = !matches;
+
+            if (matches) {
+                visibleCount++;
+            }
+        });
+
+        draftEmpty.hidden = visibleCount > 0;
+    });
+</script>

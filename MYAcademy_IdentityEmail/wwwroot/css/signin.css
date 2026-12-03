@@ -1,0 +1,356 @@
+﻿
+:root {
+    --primary: #285c49;
+    --primary-dark: #1d4637;
+    --primary-light: #eaf2ed;
+    --background: #f4f5f0;
+    --text: #24352d;
+    --muted: #89958d;
+    --border: #e4e9e4;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.login-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 20px;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 1050px;
+    min-height: 620px;
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    background: #fff;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 65px rgba(30, 65, 47, 0.09);
+}
+
+.login-brand-panel {
+    background: var(--primary);
+    color: #fff;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+    .login-brand-panel::after {
+        content: "";
+        position: absolute;
+        width: 340px;
+        height: 340px;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 50%;
+        right: -150px;
+        bottom: -110px;
+        box-shadow: 0 0 0 35px rgba(255,255,255,.025), 0 0 0 75px rgba(255,255,255,.025);
+    }
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    background: #fff;
+    color: var(--primary);
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.brand-content {
+    position: relative;
+    z-index: 1;
+    max-width: 370px;
+}
+
+.brand-eyebrow,
+.form-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.brand-eyebrow {
+    color: #c4d9cb;
+}
+
+.brand-content h1 {
+    font-size: clamp(36px, 4vw, 49px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 22px 0;
+}
+
+.brand-content p {
+    color: #d5e2d9;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.brand-footer {
+    font-size: 12px;
+    color: #d5e2d9;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    position: relative;
+    z-index: 1;
+}
+
+
+
+.login-form-panel {
+    padding: 65px 75px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.form-heading {
+    margin-bottom: 38px;
+}
+
+.form-eyebrow {
+    color: var(--primary);
+}
+
+.form-heading h2 {
+    font-size: 30px;
+    font-weight: 700;
+    margin: 15px 0 9px;
+    letter-spacing: -1px;
+}
+
+.form-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.form-group {
+    margin-bottom: 23px;
+}
+
+    .form-group label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+.custom-input {
+    height: 52px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 0 15px;
+    font-size: 13px;
+    box-shadow: none !important;
+}
+
+    .custom-input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(40, 92, 73, .09) !important;
+    }
+
+    .custom-input::placeholder {
+        color: #aab2ac;
+    }
+
+.login-button {
+    width: 100%;
+    height: 52px;
+    border: none;
+    border-radius: 9px;
+    background: var(--primary);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+    transition: .2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+    .login-button:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+    }
+
+.register-link {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 27px;
+}
+
+    .register-link a {
+        color: var(--primary);
+        font-weight: 700;
+        text-decoration: none;
+        margin-left: 3px;
+    }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+
+.form-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 45px;
+    padding-top: 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.validation-summary {
+    color: #b42318;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+    .validation-summary:empty {
+        display: none;
+    }
+
+    .validation-summary ul {
+        margin-bottom: 0;
+        padding-left: 18px;
+    }
+
+.field-error {
+    display: block;
+    color: #b42318;
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+@media (max-width: 768px) {
+    .login-wrapper {
+        padding: 15px;
+    }
+
+    .login-card {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+    }
+
+    .login-brand-panel {
+        min-height: 230px;
+        padding: 28px;
+    }
+
+    .brand-content {
+        margin-top: 35px;
+    }
+
+        .brand-content h1 {
+            font-size: 32px;
+            margin: 12px 0;
+        }
+
+        .brand-content p {
+            font-size: 12px;
+        }
+
+    .brand-footer {
+        margin-top: 30px;
+    }
+
+    .login-form-panel {
+        padding: 38px 28px;
+    }
+
+    .form-heading h2 {
+        font-size: 25px;
+    }
+}
+.input-icon-wrapper {
+    position: relative;
+}
+
+.input-icon {
+    position: absolute;
+    left: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+}
+
+.input-icon-wrapper .custom-input {
+    padding-left: 43px;
+}
+/* Şifremi Unuttum bağlantısı */
+
+.forgot-password-wrapper {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: -5px;
+    margin-bottom: 22px;
+}
+
+.forgot-password-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #28634f;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+.forgot-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    border-radius: 7px;
+    background: #edf5f0;
+    color: #28634f;
+    font-size: 14px;
+    transition: all 0.25s ease;
+}
+
+.forgot-password-link:hover {
+    color: #174b3b;
+    gap: 10px;
+}
+
+    .forgot-password-link:hover .forgot-icon {
+        background: #28634f;
+        color: #ffffff;
+    }

@@ -1,0 +1,229 @@
+﻿
+<aside class="app-sidebar" id="appSidebar">
+
+    <!-- BRAND -->
+    <div class="sidebar-brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#4D7A5B" />
+            <rect x="7.5" y="10" width="17" height="12.5" rx="2"
+                  fill="none" stroke="#FFFFFF" stroke-width="1.8" />
+            <path d="M8.5 11.5 L16 17 L23.5 11.5"
+                  fill="none" stroke="#FFFFFF" stroke-width="1.8"
+                  stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="24.5" cy="9.5" r="3.5"
+                    fill="#F0C9AE" stroke="#4D7A5B" stroke-width="1.5" />
+        </svg>
+
+        <div class="sidebar-brand-name">
+            Postane
+            <span class="sidebar-brand-tagline">Kurumsal E-posta</span>
+        </div>
+    </div>
+
+    <!-- YENİ MESAJ -->
+    <!-- YENİ MESAJ -->
+    <div class="sidebar-compose">
+        <a asp-controller="Message"
+           asp-action="CreateMessage"
+           class="btn-compose">
+
+            <i class="bi bi-pencil-square"></i>
+            Yeni Mesaj
+
+        </a>
+    </div>
+    
+
+    <nav class="sidebar-nav">
+
+        <!-- ANA MENÜ -->
+        <div class="sidebar-heading">Ana Menü</div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="/Dashboard/Index/" class="sidebar-link">
+                    <i class="bi bi-grid"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/Message/Inbox/" class="sidebar-link active">
+                    <i class="bi bi-inbox"></i>
+                    <span>Gelen Kutusu</span>
+                    <span class="sidebar-count" id="sidebarUnreadCount">0</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/Message/SendBox/" class="sidebar-link">
+                    <i class="bi bi-send"></i>
+                    <span>Gönderilenler</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/Draft/Index/" class="sidebar-link">
+                    <i class="bi bi-file-earmark-text"></i>
+                    <span>Taslaklar</span>
+                    <span class="sidebar-count" id="sidebarDraftCount">0</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/MessageStar/Index/" class="sidebar-link">
+                    <i class="bi bi-star"></i>
+                    <span>Yıldızlı Mesajlar</span>
+                    <span class="sidebar-count" id="sidebarStarredCount">0</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-archive"></i>
+                    <span>Arşiv</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="/DeleteMessage/Index/" class="sidebar-link">
+                    <i class="bi bi-trash3"></i>
+                    <span>Çöp Kutusu</span>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- ORGANİZASYON -->
+        <div class="sidebar-heading">Organizasyon</div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-paperclip"></i>
+                    <span>Dosya Ekleri</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-people"></i>
+                    <span>Kişiler</span>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- HESAP -->
+        <div class="sidebar-heading">Hesap</div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-person"></i>
+                    <span>Profilim</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-bell"></i>
+                    <span>Bildirimler</span>
+                    <span class="sidebar-count" id="sidebarNotificationCount">0</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-gear"></i>
+                    <span>Ayarlar</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-question-circle"></i>
+                    <span>Yardım ve Destek</span>
+                </a>
+            </li>
+
+        </ul>
+
+        <!-- ETİKETLER -->
+        <div class="sidebar-heading">Etiketler</div>
+
+        <ul class="sidebar-menu">
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-tag-fill tag-work"></i>
+                    <span>İş</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-tag-fill tag-personal"></i>
+                    <span>Kişisel</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-tag-fill tag-important"></i>
+                    <span>Önemli</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-tag-fill" style="color:#6E8FB5"></i>
+                    <span>Eğitim</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-tag-fill" style="color:#A18AC2"></i>
+                    <span>Finans</span>
+                </a>
+            </li>
+
+            <li>
+                <a href="#" class="sidebar-link">
+                    <i class="bi bi-tag-fill" style="color:#92958D"></i>
+                    <span>Diğer</span>
+                </a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- DEPOLAMA -->
+    <div class="sidebar-storage">
+
+        <div class="storage-title">
+            <span>
+                <i class="bi bi-hdd me-1"></i>
+                Depolama
+            </span>
+            <span id="storagePercentage">%0</span>
+        </div>
+
+        <div class="storage-bar">
+            <span id="storageProgress" style="width:0%;"></span>
+        </div>
+
+        <div class="storage-text" id="storageText">
+            0 GB / 10 GB kullanıldı
+        </div>
+
+    </div>
+
+</aside>
+
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
