@@ -88,7 +88,7 @@ namespace MYAcademy_IdentityEmail.Controllers
         [HttpGet]
         public async Task<IActionResult> ResendCode()
         {
-            // 1. E-posta adresini alıyoruz.
+           
             var email = TempData["Email"]?.ToString();
 
             if (string.IsNullOrEmpty(email))
@@ -96,7 +96,7 @@ namespace MYAcademy_IdentityEmail.Controllers
                 return RedirectToAction("SignUp", "Register");
             }
 
-            // 2. Kullanıcıyı veritabanından buluyoruz.
+            
             var user = await _userManager.FindByEmailAsync(email);
 
             if (user == null)
@@ -104,7 +104,7 @@ namespace MYAcademy_IdentityEmail.Controllers
                 return RedirectToAction("SignUp", "Register");
             }
 
-            // E-posta zaten doğrulanmışsa yeniden kod göndermiyoruz.
+           
             if (user.EmailConfirmed)
             {
                 return RedirectToAction("SignIn", "Login");
@@ -112,16 +112,16 @@ namespace MYAcademy_IdentityEmail.Controllers
 
             TempData.Keep("Email");
 
-            // 3. Yeni doğrulama kodunu oluşturuyoruz.
+         
             int validationCode =
                 System.Security.Cryptography.RandomNumberGenerator.GetInt32(
                     100000, 1000000);
 
-            // 4. Kullanıcının doğrulama bilgilerini güncelliyoruz.
+            
             user.ValidCode = validationCode;
             user.ValidCodeExperity = DateTime.Now.AddMinutes(5);
 
-            // 5. Değişiklikleri veritabanına kaydediyoruz.
+            
             var result = await _userManager.UpdateAsync(user);
 
             if (!result.Succeeded)

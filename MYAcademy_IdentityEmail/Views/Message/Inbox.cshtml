@@ -150,6 +150,12 @@
 
                     <li class="mail-item" data-id="@mail.MessageId" data-read="@(mail.IsRead ? "true" : "false")">
                         <label class="mail-select"><input class="form-check-input mail-check" type="checkbox" value="@mail.MessageId" aria-label="Mesajı seç"></label>
+                        <button type="button"
+                                class="star-btn"
+                                data-id="@mail.MessageId"
+                                title="Yıldızla">
+                            <i class="bi @(mail.IsStarred ? "bi-star-fill" : "bi-star")"></i>
+                        </button>
                         <span class="mail-avatar @AvatarClass(mail.SenderEmail)">@Initials(name)</span>
                         <span class="mail-sender" title="@mail.SenderEmail">@name</span>
                         <a asp-controller="Message" asp-action="MessageDetail" asp-route-id="@mail.MessageId" class="mail-body">
@@ -181,5 +187,28 @@
         </div>
     </section>
 </main>
+<script>
+    document.querySelectorAll(".star-btn").forEach(button => {
+        button.addEventListener("click", async function () {
+
+            const messageId = this.dataset.id;
+
+            const response = await fetch("/Message/ToggleStar", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: `messageId=${messageId}`
+            });
+
+            if (response.ok) {
+                const icon = this.querySelector("i");
+
+                icon.classList.toggle("bi-star");
+                icon.classList.toggle("bi-star-fill");
+            }
+        });
+    });
+</script>
 
 

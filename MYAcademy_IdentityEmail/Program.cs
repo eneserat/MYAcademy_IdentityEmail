@@ -11,7 +11,26 @@ builder.Services.AddDbContext<EmailContext>();
 builder.Services.AddIdentity<AppUser, IdentityRole>()
     .AddEntityFrameworkStores<EmailContext>()
     .AddDefaultTokenProviders();
-   
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Login/SignIn";
+    options.AccessDeniedPath = "/ErrorPages/Page403";
+
+    options.Events.OnRedirectToLogin = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        return Task.CompletedTask;
+    };
+
+    options.Events.OnRedirectToAccessDenied = context =>
+    {
+        context.Response.StatusCode = StatusCodes.Status403Forbidden;
+        return Task.CompletedTask;
+    };
+});
+
+
 
 builder.Services.Configure<IdentityOptions>(options =>
 {
@@ -32,11 +51,15 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+
 app.UseHttpsRedirection();
-/*Error Page Sayfa Yapýlandýrmasý */
-app.UseStatusCodePagesWithReExecute("/ErrorPages/Page{0}", "?statusCode={0}");
+
 app.UseRouting();
 
+/* Error Page Sayfa Yapýlandýrmasý */
+app.UseStatusCodePagesWithReExecute("/ErrorPages/Page{0}");
+
+app.UseAuthentication();
 app.UseAuthorization();
 
 

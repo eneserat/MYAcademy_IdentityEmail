@@ -1,4 +1,5 @@
 ﻿@model MYAcademy_IdentityEmail.Entities.AppUser
+
 <header class="app-navbar">
     <button type="button" class="icon-btn" id="sidebarToggle" aria-label="Menüyü aç/kapat">
         <i class="bi bi-layout-sidebar"></i>
@@ -14,6 +15,7 @@
             <i class="bi bi-bell"></i>
             <span class="notify-dot"></span>
         </button>
+
         <button type="button" class="icon-btn" data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Yardım" aria-label="Yardım">
             <i class="bi bi-question-circle"></i>
         </button>
@@ -22,22 +24,56 @@
 
         <div class="dropdown">
             <button type="button" class="user-toggle dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
-                <span class="user-avatar">AY</span>
+
+                @if (!string.IsNullOrEmpty(Model?.ImageUrl))
+                {
+                    <img src="@Model.ImageUrl"
+                         alt="Profil Fotoğrafı"
+                         class="user-avatar" />
+                }
+                else
+                {
+                    <span class="user-avatar">
+                        @Model?.Name?.FirstOrDefault()@Model?.Surname?.FirstOrDefault()
+                    </span>
+                }
+
                 <span class="d-none d-md-block">
-                    <span class="user-name">@Model.Name</span>
-                    <span class="user-email">@Model.Email</span>
+                    <span class="user-name">@Model?.Name @Model?.Surname</span>
+                    <span class="user-email">@Model?.Email</span>
                 </span>
+
                 <i class="bi bi-chevron-down d-none d-md-inline"></i>
             </button>
+
             <ul class="dropdown-menu dropdown-menu-end">
                 <li class="dropdown-header-user">
-                    <span class="user-name">@Model.Name</span>
-                    <span class="user-email">@Model.Email</span>
+                    <span class="user-name">@Model?.Name @Model?.Surname</span>
+                    <span class="user-email">@Model?.Email</span>
                 </li>
-                <li><a class="dropdown-item" href="#"><i class="bi bi-person"></i>Profilim</a></li>
-                <li><a class="dropdown-item" href="#"><i class="bi bi-gear"></i>Ayarlar</a></li>
+
+                <li>
+                    <a class="dropdown-item" href="/Profile/Index/">
+                        <i class="bi bi-person"></i>Profilim
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item" href="#"> 
+                        <i class="bi bi-gear"></i>Ayarlar
+                    </a>
+                </li>
+
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item item-logout" href="#"><i class="bi bi-box-arrow-right"></i>Çıkış Yap</a></li>
+
+                <li>
+                    <form asp-controller="Login" asp-action="Logout" method="post">
+                        <button type="submit" class="dropdown-item item-logout">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Çıkış Yap
+                        </button>
+                    </form>
+                </li>
             </ul>
         </div>
     </div>

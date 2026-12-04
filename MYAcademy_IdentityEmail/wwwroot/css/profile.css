@@ -1,0 +1,138 @@
+﻿
+.profile-container {
+    width: 100%;
+    padding: 28px 32px 40px;
+}
+
+.profile-header {
+    margin-bottom: 24px;
+}
+
+.profile-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 6px;
+}
+
+.profile-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.profile-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 28px;
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border);
+}
+
+.profile-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--surface);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.profile-avatar-placeholder {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sage-soft);
+    color: var(--sage-strong);
+    font-size: 38px;
+}
+
+.profile-user-name {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+.profile-user-email {
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.profile-content {
+    padding: 28px;
+}
+
+.profile-section-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 20px;
+}
+
+.profile-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.profile-info-item {
+    padding: 16px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: var(--radius-sm);
+}
+
+.profile-info-label {
+    display: block;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+}
+
+.profile-info-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
+
+.profile-description {
+    margin-top: 20px;
+}
+
+    .profile-description .profile-info-value {
+        font-weight: 400;
+        line-height: 1.7;
+        white-space: pre-wrap;
+    }
+
+@media (max-width: 768px) {
+    .profile-container {
+        padding: 20px 16px 30px;
+    }
+
+    .profile-top {
+        padding: 20px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-content {
+        padding: 20px;
+    }
+}

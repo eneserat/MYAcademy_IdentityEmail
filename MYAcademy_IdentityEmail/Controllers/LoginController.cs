@@ -42,6 +42,13 @@ namespace MYAcademy_IdentityEmail.Controllers
             ModelState.AddModelError(string.Empty, "Kullanıcı adı veya şifre hatalı.");
             return View(userLoginViewModel);
         }
+        [HttpPost]
+        public async Task<IActionResult> Logout()
+        {
+            await signInManager.SignOutAsync();
+
+            return RedirectToAction("SignIn", "Login");
+        }
 
 
     }

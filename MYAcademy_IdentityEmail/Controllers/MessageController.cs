@@ -5,20 +5,26 @@ using MYAcademy_IdentityEmail.Context;
 using MYAcademy_IdentityEmail.Entities;
 using Microsoft.EntityFrameworkCore;
 using MYAcademy_IdentityEmail.ViewModels;
+using System.IO;
+using Microsoft.AspNetCore.Authorization;
 
 namespace MYAcademy_IdentityEmail.Controllers
 {
+    [Authorize]
     public class MessageController : Controller
     {
         private readonly EmailContext _context;
         private readonly UserManager<AppUser> _userManager;
+        private readonly IWebHostEnvironment _webHostEnvironment;
 
         public MessageController(
             EmailContext context,
-            UserManager<AppUser> userManager)
+            UserManager<AppUser> userManager,
+            IWebHostEnvironment webHostEnvironment)
         {
             _context = context;
             _userManager = userManager;
+            _webHostEnvironment = webHostEnvironment;
         }
 
 
@@ -59,15 +65,52 @@ namespace MYAcademy_IdentityEmail.Controllers
                     MessageDetail = message.MessageDetail,
                     SendDate = message.SendDate,
                     IsRead = message.IsRead,
-                    CategoryName = message.Category.CategoryName
+                    CategoryName = message.Category.CategoryName,
+                    IsStarred = _context.MessageStars.Any(x=>
+                        x.MessageId == message.MessageId &&
+                        x.UserId == user.Id)
                 }
             ).ToListAsync();
 
             return View(messageList);
         }
 
-  
 
+        [HttpPost]
+        public async Task<IActionResult> ToggleStar(int messageId)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return Unauthorized();
+            }
+
+            var existingStar = await _context.MessageStars
+                .FirstOrDefaultAsync(x =>
+                    x.MessageId == messageId &&
+                    x.UserId == user.Id);
+
+            if (existingStar == null)
+            {
+                var star = new MessageStar
+                {
+                    MessageId = messageId,
+                    UserId = user.Id,
+                    StarDate = DateTime.Now
+                };
+
+                _context.MessageStars.Add(star);
+            }
+            else
+            {
+                _context.MessageStars.Remove(existingStar);
+            }
+
+            await _context.SaveChangesAsync();
+
+            return Ok();
+        }
         public async Task<IActionResult> MessageDetail(int id)
         {
             var user = await _userManager.GetUserAsync(User);
@@ -161,7 +204,7 @@ namespace MYAcademy_IdentityEmail.Controllers
             return Ok();
         }
 
-        // ÇÖP KUTUSUNA TAŞI
+      
 
         [HttpPost]
         public async Task<IActionResult> MoveToTrash(List<int> messageIds)
@@ -300,12 +343,60 @@ namespace MYAcademy_IdentityEmail.Controllers
         public async Task<IActionResult> CreateMessage(CreateMessageViewModel createMessageViewModel)
         {
             var values = await _userManager.GetUserAsync(User);
-
+            if (!ModelState.IsValid)
+            {
+                ViewBag.v1 = _context.Categories.ToList();
+                return View(createMessageViewModel);
+            }
             if (values == null)
             {
                 return RedirectToAction("SignIn", "Login");
             }
+          
+            var allowedExtensions = new[] { ".pdf", ".jpg", ".jpeg", ".png" };
 
+            
+            if (createMessageViewModel.Attachments != null &&
+                createMessageViewModel.Attachments.Count > 5)
+            {
+                ModelState.AddModelError(
+                    "Attachments",
+                    "En fazla 5 dosya yükleyebilirsiniz."
+                );
+            }
+
+           
+            if (createMessageViewModel.Attachments != null)
+            {
+                foreach (var file in createMessageViewModel.Attachments)
+                {
+                    var extension = Path.GetExtension(file.FileName);
+
+                    if (!allowedExtensions.Contains(extension, StringComparer.OrdinalIgnoreCase))
+                    {
+                        ModelState.AddModelError(
+                            "Attachments",
+                            $"{file.FileName} dosyasının uzantısı desteklenmiyor."
+                        );
+                    }
+
+                   
+                    if (file.Length > 5 * 1024 * 1024)
+                    {
+                        ModelState.AddModelError(
+                            "Attachments",
+                            $"{file.FileName} dosyası 5 MB sınırını aşıyor."
+                        );
+                    }
+                }
+            }
+
+            
+            if (!ModelState.IsValid)
+            {
+                ViewBag.v1 = _context.Categories.ToList();
+                return View(createMessageViewModel);
+            }
             var receiver = await _userManager.FindByEmailAsync(
                 createMessageViewModel.ReceiverEmail
             );
@@ -336,6 +427,17 @@ namespace MYAcademy_IdentityEmail.Controllers
             _context.Messages.Add(message);
 
             await _context.SaveChangesAsync();
+            if (createMessageViewModel.Attachments != null &&
+            createMessageViewModel.Attachments.Count > 0)
+            {
+                var uploadFolder = Path.Combine(
+                    _webHostEnvironment.ContentRootPath,
+                    "App_Data",
+                    "MessageAttachments"
+                );
+
+                Directory.CreateDirectory(uploadFolder);
+            }
 
             TempData["SuccessMessage"] = "Mesajınız başarıyla gönderildi.";
 
