@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MYAcademy_IdentityEmail.Context;
@@ -8,6 +9,7 @@ namespace MYAcademy_IdentityEmail.Controllers
 {
     
 
+    [Authorize]
     public class DraftController : Controller
     {
         private readonly EmailContext _context;

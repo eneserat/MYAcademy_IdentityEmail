@@ -144,6 +144,11 @@
 
     const weeklySentCounts = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.WeeklySentCounts));
 
+    if (document.documentElement.getAttribute("data-theme") === "dark") {
+        Chart.defaults.color = "#C4CEC5";
+        Chart.defaults.borderColor = "#39443B";
+    }
+
 
     // Gelen ve gönderilen mesajların haftalık grafiği
     new Chart(document.getElementById('messageChart'), {

@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MYAcademy_IdentityEmail.Context;
@@ -6,6 +7,7 @@ using MYAcademy_IdentityEmail.Entities;
 
 namespace MYAcademy_IdentityEmail.Controllers
 {
+    [Authorize]
     public class DeleteMessage : Controller
     {
         private readonly EmailContext _context;

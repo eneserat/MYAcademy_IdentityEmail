@@ -1,0 +1,198 @@
+﻿@model MYAcademy_IdentityEmail.Entities.UserSettings
+
+@{
+    ViewData["Title"] = "Ayarlar";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+}
+
+<div class="settings-page">
+
+    <div class="settings-heading">
+        <div>
+            <span class="settings-eyebrow">HESAP YÖNETİMİ</span>
+            <h2>Uygulama Ayarları</h2>
+            <p>Postane deneyimini kendi tercihlerinize göre kişiselleştirin.</p>
+        </div>
+
+        <div class="settings-heading-icon">
+            <i class="bi bi-sliders"></i>
+        </div>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            <i class="bi bi-check-circle me-2"></i>
+            @TempData["Success"]
+        </div>
+    }
+
+    <form asp-action="UpdateSettings"
+          asp-controller="Settings"
+          method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+        <!-- GÖRÜNÜM AYARLARI -->
+        <section class="settings-card">
+
+            <div class="settings-card-heading">
+                <div class="settings-icon">
+                    <i class="bi bi-palette"></i>
+                </div>
+
+                <div>
+                    <h5>Görünüm ve Tema</h5>
+                    <p>Postane'nin görünümünü kendi zevkinize göre düzenleyin.</p>
+                </div>
+            </div>
+
+            <div class="theme-options">
+
+                <label class="theme-option">
+                    <input type="radio"
+                           asp-for="Theme"
+                           value="Light" />
+
+                    <div class="theme-preview theme-preview-light">
+                        <div class="preview-sidebar"></div>
+                        <div class="preview-content">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="theme-option-info">
+                        <div>
+                            <strong>Açık Tema</strong>
+                            <small>Ferahlık ve sadelik</small>
+                        </div>
+                        <i class="bi bi-circle theme-check"></i>
+                    </div>
+                </label>
+
+                <label class="theme-option">
+                    <input type="radio"
+                           asp-for="Theme"
+                           value="Dark" />
+
+                    <div class="theme-preview theme-preview-dark">
+                        <div class="preview-sidebar"></div>
+                        <div class="preview-content">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="theme-option-info">
+                        <div>
+                            <strong>Koyu Tema</strong>
+                            <small>Gece kullanımı için</small>
+                        </div>
+                        <i class="bi bi-circle theme-check"></i>
+                    </div>
+                </label>
+
+            </div>
+        </section>
+
+        <!-- BİLDİRİM AYARLARI -->
+        <section class="settings-card">
+
+            <div class="settings-card-heading">
+                <div class="settings-icon">
+                    <i class="bi bi-bell"></i>
+                </div>
+
+                <div>
+                    <h5>Bildirim Tercihleri</h5>
+                    <p>Uygulama içi bildirimlerinizi buradan yönetebilirsiniz.</p>
+                </div>
+            </div>
+
+            <div class="settings-option-row">
+                <div class="settings-option-description">
+                    <strong>Uygulama içi bildirimler</strong>
+                    <span>Yeni e-posta ve gönderim bildirimlerini etkinleştirin.</span>
+                </div>
+
+                <div class="form-check form-switch">
+                    <input asp-for="NotificationsEnabled"
+                           class="form-check-input"
+                           role="switch" />
+                </div>
+            </div>
+
+        </section>
+
+        <!-- HESAP VE GÜVENLİK -->
+        <section class="settings-card">
+
+            <div class="settings-card-heading">
+                <div class="settings-icon">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+
+                <div>
+                    <h5>Hesap ve Güvenlik</h5>
+                    <p>Hesap bilgilerinizi ve güvenliğinizi yönetin.</p>
+                </div>
+            </div>
+
+            <a href="/Profile/Index/" class="settings-link-row">
+                <div class="settings-link-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div class="settings-option-description">
+                    <strong>Profil bilgilerim</strong>
+                    <span>Ad, soyad ve profil fotoğrafınızı düzenleyin.</span>
+                </div>
+
+                <i class="bi bi-chevron-right settings-arrow"></i>
+            </a>
+
+            <a href="/Profile/Index/" class="settings-link-row">
+                <div class="settings-link-icon">
+                    <i class="bi bi-key"></i>
+                </div>
+
+                <div class="settings-option-description">
+                    <strong>Şifre işlemleri</strong>
+                    <span>Hesap şifrenizi profil sayfasından değiştirebilirsiniz.</span>
+                </div>
+
+                <i class="bi bi-chevron-right settings-arrow"></i>
+            </a>
+
+        </section>
+
+        <!-- KAYDET -->
+        <div class="settings-footer">
+            <span>
+                <i class="bi bi-info-circle"></i>
+                Değişikliklerinizi kaydetmeyi unutmayın.
+            </span>
+
+            <button type="submit" class="settings-save-btn">
+                <i class="bi bi-check2-circle"></i>
+                Ayarları Kaydet
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<script>
+    document.querySelectorAll('input[name="Theme"]').forEach(function (radio) {
+        radio.addEventListener("change", function () {
+            const theme = this.value.toLowerCase();
+            document.documentElement.setAttribute("data-theme", theme);
+            document.documentElement.setAttribute("data-bs-theme", theme);
+        });
+    });
+</script>
