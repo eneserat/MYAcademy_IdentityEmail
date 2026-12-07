@@ -19,6 +19,6 @@ namespace MYAcademy_IdentityEmail.Context
         public DbSet<MessageArsiv> MessageArsivs { get; set; }
         public DbSet<MessageAttachment> MessageAttachments { get; set; }
         public DbSet<UserSettings> UserSettings { get; set; }
-
+        public DbSet<Notification> Notifications { get; set; }
     }
 }

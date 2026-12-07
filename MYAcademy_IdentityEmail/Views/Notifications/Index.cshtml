@@ -1,0 +1,138 @@
+﻿@model MYAcademy_IdentityEmail.ViewModels.NotificationListViewModel
+
+@{
+    ViewData["Title"] = "Notifications";
+    Layout = "~/Views/MessageLayout/Index.cshtml";
+}
+
+<div class="notifications-page">
+
+    
+    <div class="notifications-header">
+        <div>
+            <h2>Bildirimler</h2>
+            <p>E-posta hareketlerinizi ve son bildirimlerinizi buradan takip edin.</p>
+        </div>
+
+
+        <div class="notification-actions">
+
+            <form asp-controller="Notifications"
+                  asp-action="MarkAllAsRead"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <button type="submit" class="notification-btn">
+                    <i class="bi bi-check2-all"></i>
+                    Tümünü Okundu İşaretle
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <div class="notification-summary">
+
+        <div class="summary-card">
+            <div class="summary-icon">
+                <i class="bi bi-bell"></i>
+            </div>
+            <div class="summary-info">
+                <span>Toplam Bildirim</span>
+                <strong>@Model.TotalCount</strong>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">
+                <i class="bi bi-envelope-open"></i>
+            </div>
+            <div class="summary-info">
+                <span>Okunmamış</span>
+                <strong>@Model.UnreadCount</strong>
+            </div>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-icon">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div class="summary-info">
+                <span>Okunmuş</span>
+                <strong>@Model.ReadCount</strong>
+            </div>
+        </div>
+
+    </div>
+
+  
+    <div class="notifications-panel">
+
+        <div class="notifications-panel-header">
+            <h5>Son Bildirimler</h5>
+
+            <div class="notification-filter">
+                <button type="button" class="filter-btn active">Tümü</button>
+                <button type="button" class="filter-btn">Okunmamış</button>
+                <button type="button" class="filter-btn">Okunmuş</button>
+            </div>
+        </div>
+
+        @if (Model.Notifications.Any())
+        {
+            @foreach (var notification in Model.Notifications)
+            {
+                <a asp-controller="Message"
+                   asp-action="MessageDetail"
+                   asp-route-id="@notification.MessageId"
+                   class="notification-item @(notification.IsRead ? "" : "unread")">
+
+                    <div class="notification-avatar @(notification.Type == "Received" ? "received" : "sent")">
+                        @if (notification.Type == "Received")
+                        {
+                            <i class="bi bi-envelope"></i>
+                        }
+                        else
+                        {
+                            <i class="bi bi-send"></i>
+                        }
+                    </div>
+
+                    <div class="notification-content">
+
+                        <div class="notification-title">
+                            @notification.Title
+                        </div>
+
+                        <div class="notification-description">
+                            @notification.Description
+                        </div>
+
+                        <div class="notification-date">
+                            <i class="bi bi-clock"></i>
+                            @notification.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+                        </div>
+
+                    </div>
+
+                    <span class="notification-status"></span>
+
+                </a>
+            }
+        }
+        else
+        {
+            <div class="notification-empty">
+                <i class="bi bi-bell-slash"></i>
+                <h5>Henüz bildiriminiz yok</h5>
+                <p>Yeni e-posta hareketleriniz burada görüntülenecek.</p>
+            </div>
+        }
+
+    </div>
+
+</div>

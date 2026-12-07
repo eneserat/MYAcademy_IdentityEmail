@@ -1,4 +1,5 @@
-﻿
+﻿@model List<MYAcademy_IdentityEmail.Entities.Category>
+
 <aside class="app-sidebar" id="appSidebar">
 
     <!-- BRAND -->
@@ -79,12 +80,7 @@
                 </a>
             </li>
 
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-archive"></i>
-                    <span>Arşiv</span>
-                </a>
-            </li>
+         
 
             <li>
                 <a href="/DeleteMessage/Index/" class="sidebar-link">
@@ -95,26 +91,8 @@
 
         </ul>
 
-        <!-- ORGANİZASYON -->
-        <div class="sidebar-heading">Organizasyon</div>
-
-        <ul class="sidebar-menu">
-
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-paperclip"></i>
-                    <span>Dosya Ekleri</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-people"></i>
-                    <span>Kişiler</span>
-                </a>
-            </li>
-
-        </ul>
+       
+        
 
         <!-- HESAP -->
         <div class="sidebar-heading">Hesap</div>
@@ -129,7 +107,7 @@
             </li>
 
             <li>
-                <a href="#" class="sidebar-link">
+                <a href="/Notifications/Index/" class="sidebar-link">
                     <i class="bi bi-bell"></i>
                     <span>Bildirimler</span>
                     <span class="sidebar-count" id="sidebarNotificationCount">0</span>
@@ -157,47 +135,34 @@
 
         <ul class="sidebar-menu">
 
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-tag-fill tag-work"></i>
-                    <span>İş</span>
-                </a>
-            </li>
+            @foreach (var category in Model)
+            {
+                var tagClass = category.CategoryName.Trim().ToLower() switch
+                {
+                    "iş" => "tag-work",
+                    "kişisel" => "tag-personal",
+                    "önemli" => "tag-important",
+                    _ => ""
+                };
 
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-tag-fill tag-personal"></i>
-                    <span>Kişisel</span>
-                </a>
-            </li>
+                var tagColor = category.CategoryName.Trim().ToLower() switch
+                {
+                    "eğitim" => "color:#6E8FB5",
+                    "finans" => "color:#A18AC2",
+                    "diğer" => "color:#92958D",
+                    _ => ""
+                };
 
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-tag-fill tag-important"></i>
-                    <span>Önemli</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-tag-fill" style="color:#6E8FB5"></i>
-                    <span>Eğitim</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-tag-fill" style="color:#A18AC2"></i>
-                    <span>Finans</span>
-                </a>
-            </li>
-
-            <li>
-                <a href="#" class="sidebar-link">
-                    <i class="bi bi-tag-fill" style="color:#92958D"></i>
-                    <span>Diğer</span>
-                </a>
-            </li>
+                <li>
+                    <a asp-controller="Message"
+                       asp-action="CategoryMessages"
+                       asp-route-id="@category.CategoryId"
+                       class="sidebar-link">
+                        <i class="bi bi-tag-fill @tagClass" style="@tagColor"></i>
+                        <span>@category.CategoryName</span>
+                    </a>
+                </li>
+            }
 
         </ul>
 

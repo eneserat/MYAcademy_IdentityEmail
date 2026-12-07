@@ -327,6 +327,80 @@ namespace MYAcademy_IdentityEmail.Controllers
             return View(messageList);
         }
 
+        public async Task<IActionResult> CategoryMessages(int id)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            if (user == null)
+            {
+                return RedirectToAction("SignIn", "Login");
+            }
+
+            var category = await _context.Categories
+                .FirstOrDefaultAsync(x => x.CategoryId == id);
+
+            if (category == null)
+            {
+                return NotFound();
+            }
+
+            ViewBag.CategoryName = category.CategoryName;
+
+            var messageList = await (
+                from message in _context.Messages
+
+                join sender in _userManager.Users
+                    on message.SenderEmail equals sender.Email
+
+                join receiver in _userManager.Users
+                    on message.ReceiverEmail equals receiver.Email
+
+                where message.CategoryId == id &&
+                      (message.SenderEmail == user.Email ||
+                       message.ReceiverEmail == user.Email) &&
+
+                      !_context.MessageDeletes.Any(d =>
+                          d.MessageId == message.MessageId &&
+                          d.UserId == user.Id) &&
+
+                      !_context.MessageArsivs.Any(a =>
+                          a.MessageId == message.MessageId &&
+                          a.UserId == user.Id)
+
+                orderby message.SendDate descending
+
+                select new CategoryMessageViewModel
+                {
+                    MessageId = message.MessageId,
+
+                    OtherPersonName =
+                        message.ReceiverEmail == user.Email
+                            ? sender.Name + " " + sender.Surname
+                            : receiver.Name + " " + receiver.Surname,
+
+                    OtherPersonEmail =
+                        message.ReceiverEmail == user.Email
+                            ? sender.Email
+                            : receiver.Email,
+
+                    Subject = message.Subject,
+                    MessageDetail = message.MessageDetail,
+                    SendDate = message.SendDate,
+                    IsRead = message.IsRead,
+                    CategoryName = message.Category.CategoryName,
+
+                    IsReceived = message.ReceiverEmail == user.Email,
+
+                    IsStarred = _context.MessageStars.Any(x =>
+                        x.MessageId == message.MessageId &&
+                        x.UserId == user.Id)
+                }
+            ).ToListAsync();
+
+            return View("CategoryMessages", messageList);
+        }
+
+
 
         public IActionResult CreateMessage()
         {
@@ -427,6 +501,33 @@ namespace MYAcademy_IdentityEmail.Controllers
             _context.Messages.Add(message);
 
             await _context.SaveChangesAsync();
+            var notifications = new List<Notification>
+            {
+                new Notification
+                {
+                    UserId = receiver.Id,
+                    MessageId = message.MessageId,
+                    Title = "Yeni Mesaj",
+                    Description = $"Yeni bir mesaj aldınız: {message.Subject}",
+                    CreatedTime = DateTime.Now,
+                    IsRead = false,
+                    Type = "Received"
+                }
+            };
+            notifications.Add(new Notification
+            {
+                UserId = values.Id,
+                MessageId = message.MessageId,
+                Title = "E-posta Gönderildi",
+                Description = $"{receiver.Name} adresine e-postanız başarıyla gönderildi.",
+                CreatedTime = DateTime.Now,
+                IsRead = false,
+                Type = "Sent"
+            }
+            );
+            await _context.Notifications.AddRangeAsync(notifications);
+            await _context.SaveChangesAsync();
+
             if (createMessageViewModel.Attachments != null &&
             createMessageViewModel.Attachments.Count > 0)
             {

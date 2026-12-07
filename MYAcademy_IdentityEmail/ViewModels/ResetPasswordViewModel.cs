@@ -14,6 +14,10 @@ namespace MYAcademy_IdentityEmail.ViewModels
 
         [Required(ErrorMessage = "Yeni şifre zorunludur.")]
         [MinLength(8, ErrorMessage = "Şifre en az 8 karakter olmalıdır.")]
+        [RegularExpression(
+         @"^(?=.*[a-z])(?=.*[A-Z])(?=.*\W).{8,}$",
+        ErrorMessage = "Şifre en az bir büyük harf, bir küçük harf ve bir özel karakter içermelidir."
+)]
         public string NewPassword { get; set; }
 
         [Required(ErrorMessage = "Şifre tekrarı zorunludur.")]
